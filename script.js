@@ -1,4 +1,4 @@
-// script.js - fetch definition from dictionaryapi.dev
+// script.js - fetch definition from dictionaryapi.dev (French only)
 const form = document.getElementById('searchForm');
 const input = document.getElementById('wordInput');
 const resultBox = document.getElementById('result');
@@ -11,12 +11,7 @@ form.addEventListener('submit', async (e) => {
   resultBox.innerHTML = '<p>Recherche en cours...</p>';
 
   try {
-    // Try French first
-    let response = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/fr/${encodeURIComponent(word)}`);
-    if(!response.ok){
-      // Try English if not found in French
-      response = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/en/${encodeURIComponent(word)}`);
-    }
+    const response = await fetch(`https://api.dictionaryapi.dev/api/v2/entries/fr/${encodeURIComponent(word)}`);
     if(!response.ok){
       throw new Error('Mot non trouvé.');
     }
